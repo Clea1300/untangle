@@ -1,0 +1,43 @@
+# Render Blueprint for Nexora ClipForge.
+# NOTE: Creating this blueprint provisions PAID resources (a persistent disk requires a paid
+# instance; PostgreSQL beyond the free trial is paid). Review plans and costs before applying.
+# Nothing here is deployed automatically.
+services:
+  - type: web
+    name: nexora-clipforge
+    runtime: docker
+    plan: standard            # 2 GB RAM recommended for AI background removal (see docs/DEPLOYMENT.md)
+    region: oregon
+    healthCheckPath: /api/health
+    autoDeploy: false
+    disk:
+      name: clipforge-data
+      mountPath: /data
+      sizeGB: 20
+    envVars:
+      - key: CLIPFORGE_ENVIRONMENT
+        value: production
+      - key: CLIPFORGE_COOKIE_SECURE
+        value: "true"
+      - key: CLIPFORGE_STORAGE_DIR
+        value: /data/storage
+      - key: CLIPFORGE_SECRET_KEY
+        generateValue: true
+      - key: CLIPFORGE_OWNER_EMAIL
+        sync: false            # set in the Render dashboard
+      - key: CLIPFORGE_OWNER_PASSWORD
+        sync: false            # set in the Render dashboard; remove after first start if you prefer
+      - key: CLIPFORGE_REMBG_MODEL
+        value: u2net
+      - key: CLIPFORGE_JOB_WORKERS
+        value: "1"
+      - key: CLIPFORGE_DATABASE_URL
+        fromDatabase:
+          name: clipforge-db
+          property: connectionString
+
+databases:
+  - name: clipforge-db
+    plan: basic-256mb
+    databaseName: clipforge
+    user: clipforge

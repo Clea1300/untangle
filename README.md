@@ -1,30 +1,49 @@
-# Untangle
+# NEXORA CLIPFORGE™
 
-Paste (or photograph) any confusing bill, letter, or official notice — medical bills, insurance EOBs, collection notices, subscription disputes, government benefit letters — and get back:
+*Imagine. Refine. Create. Sell.*
 
-1. A plain-language explanation of what it is and what it wants from you.
-2. Red flags: billing errors, denials without reasons, suspicious deadlines, scam indicators.
-3. A complete, editable draft response (dispute, appeal, or cancellation letter) ready to send.
+A private production studio by **Nexus Legacy Holdings LLC** that turns
+AI-generated clipart into packaged digital products for Pristify, Etsy,
+Gumroad, Payhip and Shopify.
 
-This is a separate, standalone app — it shares no code with the `lumaball-eclipse` game and lives in this folder only because the session that built it couldn't provision a new GitHub repo. It is plain static files (no build step, no dependencies) and can be copied into its own repo at any time: copy this folder's contents to a new repo root and push.
+Import sheets → detect and separate illustrations → remove backgrounds →
+refine → enhance → quality control → stickers, seamless patterns and digital
+papers → promotional previews → validated ZIP packages → listing drafts →
+owner approval.
 
-## Running it
+## Stack
 
-Any static file server works, e.g.:
+- **Frontend:** React 19, TypeScript, Vite, Tailwind CSS v4, Lucide icons (`frontend/`)
+- **Backend:** FastAPI, SQLAlchemy 2 + Alembic, Pillow, OpenCV, NumPy, RemBG on ONNX Runtime (`backend/`)
+- **Database:** SQLite for development, PostgreSQL for production
+- **Deploy:** Dockerfile, `docker-compose.yml`, `render.yaml`
+
+## Quick start
 
 ```bash
-cd untangle
-python3 -m http.server 8000
+cd backend && pip install -r requirements.txt -r requirements-dev.txt
+CLIPFORGE_OWNER_EMAIL=you@example.com CLIPFORGE_OWNER_PASSWORD='a-long-passphrase' \
+  uvicorn app.main:app --reload --port 8000
+
+cd frontend && npm ci && npm run dev    # http://localhost:5173
 ```
 
-Then open `http://localhost:8000`.
+Or with Docker: `cp .env.example .env`, fill it in, `docker compose up --build`.
 
-## How it works
+## Documentation
 
-- It's a single page (`index.html` + `style.css` + `app.js`), no framework, no build tool.
-- Click the gear icon and paste an Anthropic API key (get one at [console.anthropic.com](https://console.anthropic.com/settings/keys)). The key is stored only in your browser's `localStorage` and is sent directly from your browser to `api.anthropic.com` — it never touches any server of ours.
-- Calls `claude-opus-4-8` with extended thinking and a forced structured-output tool call, so the response always comes back as a typed `{ document_type, summary, red_flags, draft_response, suggested_next_steps }` object.
+- [BUILD_STATUS.md](BUILD_STATUS.md): what is done, test results, limitations, next steps
+- [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md): local dev, migrations, Docker, Render, CPU/memory, backups
+- [docs/AGENT_API.md](docs/AGENT_API.md): API keys, scopes and endpoints for automation agents
+- Live API reference: `/api/docs` (Swagger) and `/api/redoc` when the server is running
 
-## Security note
+## Principles
 
-This bring-your-own-key, browser-direct pattern is fine for personal use, since you're the only one who ever sees your own key. It is **not** suitable for a multi-user public product — anyone who opens devtools can read the key out of `localStorage`. A real public version of this app would need a small backend that holds the API key server-side and proxies requests.
+- Statistics come from the database; nothing is fabricated.
+- Upscaled files are labeled as interpolated or AI-upscaled, never as native resolution.
+- Watermarks go only on promotional previews; packages refuse watermarked files.
+- The default license does not claim exclusive copyright in AI-generated artwork.
+- Nothing is published to a marketplace. Listings are drafts the owner exports.
+- No public registration and no billing during the private MVP.
+
+The previous unrelated "Untangle" static page is kept in `legacy/untangle/`.

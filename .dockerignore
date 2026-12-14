@@ -1,0 +1,11 @@
+**/node_modules
+**/dist
+**/__pycache__
+**/.pytest_cache
+**/.ruff_cache
+**/data
+**/*.db
+.git
+.env
+.env.*
+legacy

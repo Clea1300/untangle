@@ -1,0 +1,109 @@
+@import "tailwindcss";
+@import "@fontsource/cormorant-garamond/500.css";
+@import "@fontsource/cormorant-garamond/600.css";
+@import "@fontsource/cormorant-garamond/600-italic.css";
+@import "@fontsource-variable/inter";
+
+@theme {
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Inter Variable", "Inter", system-ui, sans-serif;
+
+  --color-obsidian-950: #070609;
+  --color-obsidian-900: #0b0a0f;
+  --color-obsidian-800: #14121b;
+  --color-obsidian-700: #1c1926;
+  --color-obsidian-600: #282437;
+  --color-obsidian-500: #3a3550;
+
+  --color-midnight-900: #1a0f2e;
+  --color-midnight-800: #24143f;
+  --color-midnight-700: #2e1a52;
+  --color-midnight-500: #4b2d82;
+  --color-midnight-400: #6d4bb0;
+  --color-midnight-300: #9b80d4;
+
+  --color-gold-200: #f1dfae;
+  --color-gold-300: #e3c77e;
+  --color-gold-400: #d4b05c;
+  --color-gold-500: #c9a24a;
+  --color-gold-600: #a8822c;
+  --color-gold-700: #7d6020;
+
+  --color-ivory-50: #fbf8f0;
+  --color-ivory-100: #f5eedc;
+  --color-ivory-200: #e8dec4;
+  --color-ivory-400: #b9ae95;
+  --color-ivory-500: #8f8670;
+
+  --color-jade-300: #6fcf9f;
+  --color-jade-400: #3fae7c;
+  --color-jade-500: #1f8a5e;
+  --color-jade-700: #1f5135;
+
+  --color-ruby-400: #e2687a;
+  --color-ruby-500: #c2405a;
+  --color-amber-cf: #e0a040;
+
+  --animate-fade-in: fade-in 0.35s ease-out both;
+  --animate-shimmer: shimmer 2.4s linear infinite;
+}
+
+@keyframes fade-in {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes shimmer {
+  from { background-position: -200% 0; }
+  to { background-position: 200% 0; }
+}
+
+html, body, #root { height: 100%; }
+body {
+  @apply bg-obsidian-900 text-ivory-100 font-sans antialiased;
+  background-image:
+    radial-gradient(1200px 600px at 85% -10%, rgb(75 45 130 / 0.22), transparent 60%),
+    radial-gradient(900px 500px at -10% 110%, rgb(31 81 53 / 0.18), transparent 60%);
+  background-attachment: fixed;
+}
+
+.checkerboard {
+  background-color: #fff;
+  background-image:
+    linear-gradient(45deg, #d9d4c7 25%, transparent 25%),
+    linear-gradient(-45deg, #d9d4c7 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, #d9d4c7 75%),
+    linear-gradient(-45deg, transparent 75%, #d9d4c7 75%);
+  background-size: 16px 16px;
+  background-position: 0 0, 0 8px, 8px -8px, -8px 0;
+}
+.checkerboard-dark {
+  background-color: #1c1926;
+  background-image:
+    linear-gradient(45deg, #282437 25%, transparent 25%),
+    linear-gradient(-45deg, #282437 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, #282437 75%),
+    linear-gradient(-45deg, transparent 75%, #282437 75%);
+  background-size: 16px 16px;
+  background-position: 0 0, 0 8px, 8px -8px, -8px 0;
+}
+
+.gold-text {
+  background: linear-gradient(100deg, #a8822c, #f1dfae 45%, #c9a24a 60%, #a8822c);
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+input[type="range"] { accent-color: #c9a24a; }
+input[type="checkbox"] { accent-color: #c9a24a; }
+
+*:focus-visible { outline: 2px solid #e3c77e; outline-offset: 2px; border-radius: 4px; }
+
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-thumb { background: #3a3550; border-radius: 8px; }
+::-webkit-scrollbar-track { background: transparent; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
