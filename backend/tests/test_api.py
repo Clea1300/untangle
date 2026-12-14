@@ -231,6 +231,8 @@ def test_full_production_workflow(owner, project):
     assert len(lst) == 5
     etsy = next(x for x in lst if x["marketplace"] == "etsy")
     assert len(etsy["fields"]["title"]) <= 140 and len(etsy["fields"]["tags"]) <= 13
+    assert "high-resolution" not in etsy["fields"]["description"]  # files were upscaled: no quality claim
+    assert any("interpolation" in line for line in etsy["fields"]["file_specifications"])
     assert "AI" in etsy["fields"]["ai_disclosure"] and "6 Transparent PNG" in etsy["fields"]["title"]
     upd = owner.patch(f"/api/listings/{etsy['id']}", json={"fields": {"title": "Custom title"}}).json()
     assert upd["fields"]["title"] == "Custom title" and upd["issues"] == []

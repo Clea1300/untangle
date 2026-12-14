@@ -1,0 +1,38 @@
+# Local production-like stack: ClipForge + PostgreSQL.
+#   cp .env.example .env   # then edit secrets
+#   docker compose up --build
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: clipforge
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
+      POSTGRES_DB: clipforge
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U clipforge"]
+      interval: 5s
+      retries: 10
+
+  app:
+    build: .
+    env_file: .env
+    environment:
+      CLIPFORGE_DATABASE_URL: postgresql://clipforge:${POSTGRES_PASSWORD}@db:5432/clipforge
+      CLIPFORGE_STORAGE_DIR: /data/storage
+    ports:
+      - "8000:8000"
+    volumes:
+      - clipforge-data:/data
+    depends_on:
+      db:
+        condition: service_healthy
+    deploy:
+      resources:
+        limits:
+          memory: 3g
+
+volumes:
+  pgdata:
+  clipforge-data:

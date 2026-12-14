@@ -18,9 +18,11 @@ from starlette.exceptions import HTTPException as StarletteHTTPException
 from . import jobs
 from .bootstrap import bootstrap
 from .config import get_settings
+from .db import SessionLocal
 from .imaging.io import configure_pillow
 from .routers import assets, auth, business, core, studio
 from .routers import jobs as jobs_router
+from .security import _secret
 from .services import pipeline  # noqa: F401 - registers job handlers
 from .storage import StorageError
 
@@ -53,11 +55,23 @@ def setup_logging() -> None:
     logging.getLogger("uvicorn.access").disabled = True
 
 
+def _startup_retention() -> None:
+    db = SessionLocal()
+    try:
+        out = business.apply_retention(db)
+        if any(out.values()):
+            logging.getLogger("clipforge").info("retention: %s", out)
+    finally:
+        db.close()
+
+
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     setup_logging()
     configure_pillow()
+    _secret()  # fail fast in production when CLIPFORGE_SECRET_KEY is missing
     bootstrap()
+    _startup_retention()
     n = jobs.recover_interrupted()
     if n:
         logging.getLogger("clipforge").warning("%d interrupted job(s) marked failed (retryable)", n)

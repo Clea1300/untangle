@@ -82,8 +82,9 @@ def generate(marketplace: str, coll: Collection, project: Project | None, stats:
         if len(cand) <= m["title_max"]:
             title = cand
     extras = [k for k in ("stickers", "patterns", "papers") if stats.get(k)]
+    quality = "" if stats.get("upscaled") else "high-resolution "
     included = [
-        f"- {n} high-resolution transparent PNG illustrations"
+        f"- {n} {quality}transparent PNG illustrations"
         if n
         else "- Transparent PNG illustrations (count to be confirmed after processing)"
     ]
