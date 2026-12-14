@@ -1,0 +1,22 @@
+# Secrets & local config
+.env
+.env.*
+!.env.example
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+.venv/
+venv/
+# Data (never commit uploads, databases or generated assets)
+data/
+backend/data/
+*.db
+*.sqlite
+# Frontend
+node_modules/
+frontend/dist/
+*.tsbuildinfo
+# OS
+.DS_Store
